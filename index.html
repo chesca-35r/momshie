@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Mama! ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ color: #654653;
+ background: linear-gradient(135deg,#f9dce7,#fff8f5,#eadff5);
+ overflow-x: hidden;
+}
+
+.screen {
+ min-height: 100vh;
+ display: none;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 30px 18px;
+}
+
+.screen.active { display: flex; }
+
+.content {
+ width: 100%;
+ max-width: 900px;
+}
+
+h1 {
+ font-family: Georgia,serif;
+ font-size: clamp(35px,8vw,60px);
+ color: #a95e7d;
+}
+
+p { line-height: 1.7; }
+
+.small {
+ letter-spacing: 4px;
+ font-size: 11px;
+}
+
+button {
+ border: none;
+ background: white;
+ color: #ae6685;
+ padding: 14px 25px;
+ border-radius: 30px;
+ font-size: 15px;
+ font-weight: bold;
+ cursor: pointer;
+ box-shadow: 0 7px 20px #0002;
+ margin: 8px;
+}
+
+button:hover { transform: translateY(-3px); }
+
+.gift {
+ font-size: 90px;
+ animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+ 50% { transform: translateY(-12px); }
+}
+
+/* CAKE */
+
+.cake-area {
+ margin: 100px auto 30px;
+ width: 280px;
+ position: relative;
+}
+
+.cake {
+ width: 220px;
+ margin: auto;
+ position: relative;
+}
+
+.layer {
+ height: 48px;
+ margin-top: -3px;
+ border-radius: 10px;
+ box-shadow: inset 0 -7px #0001;
+}
+
+.one { background: #c77b98; }
+.two { background: #e9aabd; }
+.three { background: #f5cbd9; }
+
+.frosting {
+ position: absolute;
+ top: -18px;
+ left: 5px;
+ width: 210px;
+ height: 35px;
+ border-radius: 50%;
+ background: white;
+}
+
+.plate {
+ width: 280px;
+ height: 23px;
+ border-radius: 50%;
+ background: white;
+ margin-top: 0;
+ box-shadow: 0 8px 15px #0002;
+}
+
+.candle-row {
+ display: flex;
+ justify-content: center;
+ gap: 23px;
+ position: absolute;
+ top: -70px;
+ left: 0;
+ right: 0;
+}
+
+.candle {
+ width: 13px;
+ height: 55px;
+ background: repeating-linear-gradient(
+ 45deg,white,white 7px,#e79bb7 7px,#e79bb7 14px
+ );
+ border-radius: 5px;
+ position: relative;
+ cursor: pointer;
+}
+
+.flame {
+ position: absolute;
+ width: 17px;
+ height: 23px;
+ background: #ffc45c;
+ border-radius: 50% 50% 50% 0;
+ transform: rotate(-45deg);
+ top: -23px;
+ left: -2px;
+ box-shadow: 0 0 15px #ffc45c;
+}
+
+.flame.off { display: none; }
+
+/* CARDS */
+
+.cards {
+ display: grid;
+ grid-template-columns: repeat(3,1fr);
+ gap: 18px;
+ margin: 30px auto;
+}
+
+.card {
+ background: #ffffffc9;
+ padding: 25px;
+ border-radius: 22px;
+ box-shadow: 0 10px 25px #0001;
+}
+
+.card span { font-size: 35px; }
+
+/* PHOTOS */
+
+.memory-content {
+ width: 100%;
+ max-width: 950px;
+}
+
+.photo-wall {
+ display: grid;
+ grid-template-columns: repeat(2,1fr);
+ gap: 25px;
+ margin: 35px auto;
+ max-width: 750px;
+}
+
+.photo-card {
+ background: white;
+ padding: 10px 10px 18px;
+ box-shadow: 0 10px 25px #0002;
+ transform: rotate(var(--rotation));
+ cursor: pointer;
+ transition: .3s;
+}
+
+.photo-card:hover {
+ transform: scale(1.04) rotate(0);
+}
+
+.photo-frame {
+ width: 100%;
+ aspect-ratio: 4/5;
+ overflow: hidden;
+ background: #f4e5eb;
+}
+
+.photo-frame img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+
+.photo-card p {
+ font-family: Georgia,serif;
+ font-size: 14px;
+}
+
+/* LETTER */
+
+.letter-card {
+ background: #fffdf9;
+ padding: 40px;
+ border-radius: 22px;
+ max-width: 700px;
+ margin: 30px auto;
+ text-align: left;
+ box-shadow: 0 15px 40px #0002;
+}
+
+.letter-card p {
+ font-family: Georgia,serif;
+ line-height: 1.9;
+ font-size: 16px;
+}
+
+.letter-greeting {
+ font-size: 26px;
+ color: #a95e7d;
+}
+
+#secretMessage { display: none; }
+
+/* FINAL */
+
+.final-heart {
+ font-size: 75px;
+ animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+ 50% { transform: scale(1.15); }
+}
+
+.confetti {
+ position: fixed;
+ top: -20px;
+ font-size: 22px;
+ animation: fall 3s linear forwards;
+ pointer-events: none;
+ z-index: 100;
+}
+
+@keyframes fall {
+ to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* POPUP */
+
+.photo-modal {
+ position: fixed;
+ inset: 0;
+ background: #21151ddd;
+ display: none;
+ align-items: center;
+ justify-content: center;
+ padding: 20px;
+ z-index: 200;
+}
+
+.photo-modal.show { display: flex; }
+
+.photo-modal-inner {
+ max-width: 850px;
+ text-align: center;
+}
+
+.photo-modal img {
+ max-width: 100%;
+ max-height: 75vh;
+ border: 9px solid white;
+ object-fit: contain;
+}
+
+.modal-caption {
+ color: white;
+ margin-top: 12px;
+}
+
+@media(max-width:650px) {
+ .cards { grid-template-columns: 1fr; }
+ .photo-wall { gap: 15px; }
+ .photo-card { padding: 7px 7px 12px; }
+ .photo-card p { font-size: 11px; }
+ .letter-card { padding: 25px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+
+<section class="screen active" id="opening">
+<div class="content">
+ <div class="gift">🎁</div>
+ <p class="small">A LITTLE SURPRISE FOR YOU</p>
+ <h1>For Mama ♡</h1>
+ <p>I made something special just for you.</p>
+ <button onclick="nextScreen('cake')">Open Your Surprise ✨</button>
+</div>
+</section>
+
+<!-- CAKE -->
+
+<section class="screen" id="cake">
+<div class="content">
+ <p class="small">MAKE A WISH</p>
+ <h1>Happy Birthday, Mama! 🎂</h1>
+
+ <div class="cake-area">
+  <div class="candle-row">
+   <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+   <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+   <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+   <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+   <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+  </div>
+
+  <div class="cake">
+   <div class="frosting"></div>
+   <div class="layer three"></div>
+   <div class="layer two"></div>
+   <div class="layer one"></div>
+  </div>
+  <div class="plate"></div>
+ </div>
+
+ <p>Tap all five candles to blow them out 🕯️</p>
+</div>
+</section>
+
+<!-- CELEBRATION -->
+
+<section class="screen" id="afterCake">
+<div class="content">
+ <div class="gift">🎉</div>
+ <h1>YOU DID IT!</h1>
+ <p>Today is all about celebrating you, Mama!</p>
+ <button onclick="nextScreen('memories')">Continue ♡</button>
+</div>
+</section>
+
+<!-- THANK YOU -->
+
+<section class="screen" id="memories">
+<div class="content">
+ <p class="small">A FEW WORDS FOR YOU</p>
+ <h1>Thank You, Mama 🤍</h1>
+
+ <div class="cards">
+  <div class="card">
+   <span>🫶</span>
+   <h3>Thank You</h3>
+   <p>For all your love, care, and sacrifices.</p>
+  </div>
+
+  <div class="card">
+   <span>🏡</span>
+   <h3>Our Home</h3>
+   <p>Thank you for making our family feel complete.</p>
+  </div>
+
+  <div class="card">
+   <span>💗</span>
+   <h3>Forever Loved</h3>
+   <p>We appreciate you more than words can say.</p>
+  </div>
+ </div>
+
+ <button onclick="nextScreen('photos')">See Our Memories 📸</button>
+</div>
+</section>
+
+<!-- PHOTO WALL -->
+
+<section class="screen" id="photos">
+<div class="memory-content">
+ <p class="small">LITTLE MOMENTS, BIG MEMORIES</p>
+ <h1>Our Memory Wall ♡</h1>
+ <p>Every picture holds a special memory.</p>
+
+ <div class="photo-wall">
+
+  <article class="photo-card" style="--rotation:-3deg" onclick="openPhoto(this)">
+   <div class="photo-frame">
+    <img src="images/photo1.jpg" alt="Family memory 1">
+   </div>
+   <p>♡ A beautiful memory</p>
+  </article>
+
+  <article class="photo-card" style="--rotation:3deg" onclick="openPhoto(this)">
+   <div class="photo-frame">
+    <img src="images/photo2.jpg" alt="Family memory 2">
+   </div>
+   <p>♡ Together is better</p>
+  </article>
+
+  <article class="photo-card" style="--rotation:2deg" onclick="openPhoto(this)">
+   <div class="photo-frame">
+    <img src="images/photo3.jpg" alt="Family memory 3">
+   </div>
+   <p>♡ Moments to remember</p>
+  </article>
+
+  <article class="photo-card" style="--rotation:-3deg" onclick="openPhoto(this)">
+   <div class="photo-frame">
+    <img src="images/photo4.jpg" alt="Family memory 4">
+   </div>
+   <p>♡ My favorite people</p>
+  </article>
+
+ </div>
+
+ <p class="small">TAP A PHOTO TO VIEW IT BIGGER</p>
+ <button onclick="nextScreen('letter')">Read Your Letter 💌</button>
+</div>
+</section>
+
+<!-- PHOTO POPUP -->
+
+<div class="photo-modal" id="photoModal" onclick="closePhoto()">
+ <div class="photo-modal-inner">
+  <img id="modalImage" src="" alt="Enlarged family memory">
+  <p class="modal-caption" id="modalCaption"></p>
+ </div>
+</div>
+
+<!-- LETTER -->
+
+<section class="screen" id="letter">
+<div class="content">
+ <p class="small">SOMETHING FROM MY HEART</p>
+ <h1>A Letter for Mama 💌</h1>
+
+ <button class="letter-button" onclick="showLetter()">Open Your Letter ♡</button>
+
+ <div id="secretMessage">
+  <div class="letter-card">
+   <h2 class="letter-greeting">Dear Mama,</h2>
+
+   <p>
+    Happy Birthday, Mama! ♡
+   </p>
+
+   <p>
+    I may not always say it, but I am so grateful to have you in my life. Thank you for everything you do for us, for your patience, your kindness, and all the sacrifices you make for our family.
+   </p>
+
+   <p>
+    I know I am not always the easiest daughter, and sometimes I may forget to express how much I appreciate you. But please know that I love you so much.
+   </p>
+
+   <p>
+    I hope this new chapter of your life brings you happiness, peace, good health, and countless reasons to smile. You deserve all the beautiful things life has to offer.
+   </p>
+
+   <p>
+    Thank you for being my Mama. No matter how old I get, I will always be your daughter.
+   </p>
+
+   <p>
+    I love you more than words could ever explain. Happy Birthday!
+   </p>
+
+   <div style="text-align:right;color:#a95e7d;font-family:Georgia,serif">
+    With all my love,<br>
+    Your Chesca ♡
+   </div>
+   <div style="text-align:center;font-size:25px;margin-top:20px">♡ ♡ ♡</div>
+  </div>
+
+  <button onclick="nextScreen('final')">One Last Surprise ✨</button>
+ </div>
+</div>
+</section>
+
+<!-- FINAL -->
+
+<section class="screen" id="final">
+<div class="content">
+ <div class="final-heart">💗</div>
+ <p class="small">MADE WITH LOVE</p>
+ <h1>Happy Birthday, Mama!</h1>
+ <p>
+  Thank you for being you.<br>
+  We love you endlessly. ♡
+ </p>
+ <h2>Forever your Chesca. 🎀</h2>
+ <button onclick="location.reload()">Replay Surprise ↻</button>
+</div>
+</section>
+
+<script>
+function nextScreen(id) {
+ document.querySelectorAll('.screen').forEach(s =>
+  s.classList.remove('active')
+ );
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+let blown = 0;
+
+function blow(candle) {
+ const flame = candle.querySelector('.flame');
+
+ if(flame.classList.contains('off')) return;
+
+ flame.classList.add('off');
+ blown++;
+
+ if(blown === 5) {
+  setTimeout(() => {
+   nextScreen('afterCake');
+   confetti();
+  },700);
+ }
+}
+
+function confetti() {
+ const decorations = ['💗','✨','🌸','💕','🎀'];
+
+ for(let i=0;i<35;i++) {
+  const item = document.createElement('div');
+  item.className = 'confetti';
+  item.innerHTML = decorations[Math.floor(Math.random()*decorations.length)];
+  item.style.left = Math.random()*100+'vw';
+  item.style.animationDelay = Math.random()*2+'s';
+  document.body.appendChild(item);
+  setTimeout(()=>item.remove(),5000);
+ }
+}
+
+function openPhoto(card) {
+ const img = card.querySelector('img');
+ document.getElementById('modalImage').src = img.src;
+ document.getElementById('modalCaption').innerText =
+  card.querySelector('p').innerText;
+ document.getElementById('photoModal').classList.add('show');
+}
+
+function closePhoto() {
+ document.getElementById('photoModal').classList.remove('show');
+}
+
+function showLetter() {
+ document.getElementById('secretMessage').style.display='block';
+ document.querySelector('.letter-button').style.display='none';
+}
+</script>
+
+</body>
+</html>
